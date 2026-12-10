@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ScoresView: View {
+    @EnvironmentObject private var seasonStore: SeasonStore
     @StateObject private var viewModel = ScoresViewModel()
 
     var body: some View {
@@ -24,8 +25,8 @@ struct ScoresView: View {
                     } description: {
                         Text("There are no Kentucky high school football games listed for this date. Try a Friday in August–November during the season.")
                     } actions: {
-                        Button("Jump to latest Friday") {
-                            viewModel.jumpToLatestSeasonFriday()
+                        Button("Browse this season") {
+                            viewModel.jumpToSeasonDefault(seasonStore.selected)
                         }
                     }
                 } else if let board = viewModel.scoreboard {
@@ -45,7 +46,8 @@ struct ScoresView: View {
             }
             .navigationTitle("KY Football")
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
+                ToolbarItemGroup(placement: .topBarLeading) {
+                    SeasonPicker()
                     Button {
                         viewModel.shiftDay(by: -1)
                     } label: {
@@ -57,6 +59,9 @@ struct ScoresView: View {
                     VStack(spacing: 2) {
                         Text(viewModel.formattedDate)
                             .font(.subheadline.weight(.semibold))
+                        Text(seasonStore.selected.label)
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
                         if let count = viewModel.scoreboard?.gameCount {
                             Text("\(count) game\(count == 1 ? "" : "s")")
                                 .font(.caption2)
@@ -73,16 +78,29 @@ struct ScoresView: View {
                     .accessibilityLabel("Next day")
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    DatePicker(
-                        "",
-                        selection: $viewModel.selectedDate,
-                        displayedComponents: .date
-                    )
-                    .labelsHidden()
+                    if let range = seasonStore.selected.scoresDateRange(calendar: .current) {
+                        DatePicker(
+                            "",
+                            selection: $viewModel.selectedDate,
+                            in: range,
+                            displayedComponents: .date
+                        )
+                        .labelsHidden()
+                    } else {
+                        DatePicker(
+                            "",
+                            selection: $viewModel.selectedDate,
+                            displayedComponents: .date
+                        )
+                        .labelsHidden()
+                    }
                 }
             }
             .refreshable {
                 await viewModel.load()
+            }
+            .task(id: seasonStore.selected.id) {
+                viewModel.applySeason(seasonStore.selected)
             }
             .task(id: viewModel.selectedDate) {
                 await viewModel.load()

@@ -26,15 +26,7 @@ actor ScoresService {
 
     func fetchScoreboard(for date: Date) async throws -> ScoreboardDay {
         let url = try makeScoresURL(for: date)
-        var request = URLRequest(url: url)
-        // Desktop layout includes the full dated KY scoreboard HTML the parser expects.
-        request.setValue(
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15",
-            forHTTPHeaderField: "User-Agent"
-        )
-        request.cachePolicy = .reloadIgnoringLocalCacheData
-
-        let (data, response) = try await session.data(for: request)
+        let (data, response) = try await session.data(for: MaxPrepsHTTP.desktopRequest(url: url))
         guard let http = response as? HTTPURLResponse, (200 ... 299).contains(http.statusCode) else {
             throw ScoresServiceError.badResponse
         }

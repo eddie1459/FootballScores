@@ -23,8 +23,11 @@ final class ScoresViewModel: ObservableObject {
             self.selectedDate = Self.easternCalendar.startOfDay(for: selectedDate)
         } else {
             self.selectedDate = Self.easternCalendar.startOfDay(for: Date())
-            jumpToLatestSeasonFriday() // default to a recent in-season Friday (not empty off-days)
         }
+    }
+
+    func applySeason(_ season: FootballSeason) {
+        selectedDate = season.defaultScoresDate(calendar: calendar)
     }
 
     func load() async {
@@ -43,27 +46,8 @@ final class ScoresViewModel: ObservableObject {
         selectedDate = calendar.startOfDay(for: next)
     }
 
-    /// Picks a recent Friday during the KY season (Aug–Nov) so the simulator shows games quickly.
-    func jumpToLatestSeasonFriday() {
-        let now = calendar.startOfDay(for: Date())
-        let year = calendar.component(.year, from: now)
-        guard
-            let seasonStart = calendar.date(from: DateComponents(year: year, month: 8, day: 1)),
-            let seasonEnd = calendar.date(from: DateComponents(year: year, month: 11, day: 30))
-        else { return }
-
-        var cursor = seasonStart
-        var candidate: Date?
-        while cursor <= min(now, seasonEnd) {
-            if calendar.component(.weekday, from: cursor) == 6 {
-                candidate = cursor
-            }
-            guard let next = calendar.date(byAdding: .day, value: 1, to: cursor) else { break }
-            cursor = next
-        }
-        if let candidate {
-            selectedDate = candidate
-        }
+    func jumpToSeasonDefault(_ season: FootballSeason) {
+        applySeason(season)
     }
 
     var formattedDate: String {

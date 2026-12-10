@@ -4,7 +4,7 @@ struct AboutView: View {
     var body: some View {
         List {
             Section {
-                Text("Browse Kentucky high school varsity football scores by date. Pull to refresh on game nights.")
+                Text("Browse Kentucky high school varsity football scores by date and season (last 10 years). Team rows open that season’s full schedule inside the app.")
             }
             Section("Official sources") {
                 Link("KHSAA scoreboard", destination: URL(string: "https://khsaa.arbiterwebsites.com/sports/football/")!)

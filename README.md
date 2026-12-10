@@ -13,6 +13,9 @@ On a physical device, set your **Team** under *Signing & Capabilities* for the `
 ## Features
 
 - Statewide KY football scoreboard for any date (calendar + previous/next day).
+- **Season picker** (shared on Scores and Teams): last **10 football seasons** (e.g. 2016–17 through current).
+- **Teams** tab: searchable A–Z list; tap a school to see its **in-app schedule** for the selected season (W/L, scores, home/away).
+- Scores date picker is limited to the selected season’s window (Aug–Feb).
 - Pull to refresh.
 - Live / final / scheduled status from the scoreboard.
 - Link to each game on MaxPreps; **About** tab links to KHSAA and MaxPreps.

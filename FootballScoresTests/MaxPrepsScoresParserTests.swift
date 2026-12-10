@@ -2,7 +2,7 @@ import XCTest
 @testable import FootballScores
 
 final class MaxPrepsScoresParserTests: XCTestCase {
-    func testParsesSampleContest() {
+    func testParsesSampleContest() throws {
         let html = """
         <div id="ctl00_ContentBottom_ContestsPanel" class="contests">
         <span class="contest-count" >1 Games</span>
@@ -31,5 +31,15 @@ final class MaxPrepsScoresParserTests: XCTestCase {
         XCTAssertEqual(game.home.name, "DuPont Manual")
         XCTAssertEqual(game.home.score, 7)
         XCTAssertEqual(game.status, .boxscore)
+    }
+
+    func testParsesSchoolTeamLink() {
+        let html = """
+        href="/ky/columbia/adair-county-indians/football/"><div class="SearchResults-styles__StyledSearchResult-sc-74bc6b78-3"><img alt="ADAIR COUNTY" loading="lazy"/>
+        """
+        let teams = MaxPrepsTeamsParser.parse(html: html)
+        XCTAssertEqual(teams.count, 1)
+        XCTAssertEqual(teams.first?.name, "Adair County")
+        XCTAssertEqual(teams.first?.city, "Columbia")
     }
 }
