@@ -3,108 +3,85 @@ import SwiftUI
 struct ScoresView: View {
     @EnvironmentObject private var seasonStore: SeasonStore
     @StateObject private var viewModel = ScoresViewModel()
-
     var body: some View {
-        NavigationStack {
-            Group {
-                if viewModel.isLoading, viewModel.scoreboard == nil {
-                    ProgressView("Loading scores…")
-                } else if let message = viewModel.errorMessage, viewModel.scoreboard == nil {
-                    ContentUnavailableView {
-                        Label("Couldn’t load scores", systemImage: "wifi.exclamationmark")
-                    } description: {
-                        Text(message)
-                    } actions: {
-                        Button("Try again") {
-                            Task { await viewModel.load() }
-                        }
-                    }
-                } else if let board = viewModel.scoreboard, board.games.isEmpty {
-                    ContentUnavailableView {
-                        Label("No games", systemImage: "sportscourt")
-                    } description: {
-                        Text("There are no Kentucky high school football games listed for this date. Try a Friday in August–November during the season.")
-                    } actions: {
-                        Button("Browse this season") {
-                            viewModel.jumpToSeasonDefault(seasonStore.selected)
-                        }
-                    }
-                } else if let board = viewModel.scoreboard {
-                    List(board.games) { game in
+        let season = seasonStore.selected
+        let games = viewModel.scoreboard?.games ?? []
+
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 12) {
+                if games.isEmpty {
+                    statusPlaceholder(season: season)
+                } else {
+                    ForEach(games) { game in
                         GameRowView(game: game)
+                            .padding(14)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(Color(.secondarySystemGroupedBackground))
+                            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                     }
-                    .listStyle(.insetGrouped)
-                    .overlay(alignment: .bottom) {
-                        if viewModel.isLoading {
+
+                    if viewModel.isLoading {
+                        HStack {
+                            Spacer()
                             ProgressView()
-                                .padding()
-                                .background(.thinMaterial, in: Capsule())
-                                .padding(.bottom, 8)
+                            Spacer()
                         }
+                        .padding(.vertical, 8)
                     }
                 }
             }
-            .navigationTitle("KY Football")
-            .toolbar {
-                ToolbarItemGroup(placement: .topBarLeading) {
-                    SeasonPicker()
-                    Button {
-                        viewModel.shiftDay(by: -1)
-                    } label: {
-                        Image(systemName: "chevron.left")
-                    }
-                    .accessibilityLabel("Previous day")
-                }
-                ToolbarItem(placement: .principal) {
-                    VStack(spacing: 2) {
-                        Text(viewModel.formattedDate)
-                            .font(.subheadline.weight(.semibold))
-                        Text(seasonStore.selected.label)
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
-                        if let count = viewModel.scoreboard?.gameCount {
-                            Text("\(count) game\(count == 1 ? "" : "s")")
-                                .font(.caption2)
-                                .foregroundStyle(.secondary)
-                        }
-                    }
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        viewModel.shiftDay(by: 1)
-                    } label: {
-                        Image(systemName: "chevron.right")
-                    }
-                    .accessibilityLabel("Next day")
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    if let range = seasonStore.selected.scoresDateRange(calendar: .current) {
-                        DatePicker(
-                            "",
-                            selection: $viewModel.selectedDate,
-                            in: range,
-                            displayedComponents: .date
-                        )
-                        .labelsHidden()
-                    } else {
-                        DatePicker(
-                            "",
-                            selection: $viewModel.selectedDate,
-                            displayedComponents: .date
-                        )
-                        .labelsHidden()
-                    }
-                }
-            }
-            .refreshable {
-                await viewModel.load()
-            }
-            .task(id: seasonStore.selected.id) {
-                viewModel.applySeason(seasonStore.selected)
-            }
-            .task(id: viewModel.selectedDate) {
-                await viewModel.load()
+            .padding()
+        }
+        .background(Color(.systemGroupedBackground))
+        .navigationTitle("KHSAA Finals")
+        .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                SeasonPicker()
             }
         }
+        .refreshable {
+            await viewModel.load(season: season)
+        }
+        .task(id: season.id) {
+            await viewModel.load(season: season)
+        }
+        .transaction { transaction in
+            transaction.disablesAnimations = true
+        }
+    }
+
+    @ViewBuilder
+    private func statusPlaceholder(season: FootballSeason) -> some View {
+        VStack(spacing: 14) {
+            if viewModel.isLoading {
+                ProgressView("Loading \(season.label) finals…")
+            } else if let message = viewModel.errorMessage {
+                Image(systemName: "wifi.exclamationmark")
+                    .font(.system(size: 36))
+                    .foregroundStyle(.secondary)
+                Text("Couldn’t load scores")
+                    .font(.headline)
+                Text(message)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                Button("Try again") {
+                    Task { await viewModel.load(season: season) }
+                }
+                .buttonStyle(.borderedProminent)
+            } else {
+                Image(systemName: "sportscourt")
+                    .font(.system(size: 36))
+                    .foregroundStyle(.secondary)
+                Text("No games")
+                    .font(.headline)
+                Text("KHSAA state championship scores are not available for the \(season.label) season on MaxPreps yet.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 40)
     }
 }

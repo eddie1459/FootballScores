@@ -17,7 +17,7 @@ enum MaxPrepsRSCJSON {
 
     private static func extractBracketedFragment(in html: String, marker: String) -> String? {
         guard let markerRange = html.range(of: marker) else { return nil }
-        var fragment = String(html[markerRange.upperBound...])
+        let fragment = String(html[markerRange.upperBound...])
         guard fragment.first == "[", let end = matchingBracketEnd(in: fragment, open: "[") else {
             return nil
         }

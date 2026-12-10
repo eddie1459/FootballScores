@@ -5,10 +5,12 @@ struct ContentView: View {
 
     var body: some View {
         TabView {
-            ScoresView()
-                .tabItem {
-                    Label("Scores", systemImage: "sportscourt.fill")
-                }
+            NavigationStack {
+                ScoresView()
+            }
+            .tabItem {
+                Label("Scores", systemImage: "sportscourt.fill")
+            }
 
             TeamsView()
                 .tabItem {
