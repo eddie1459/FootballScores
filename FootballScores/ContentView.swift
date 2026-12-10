@@ -1,11 +1,18 @@
 import SwiftUI
 
 struct ContentView: View {
+    @StateObject private var seasonStore = SeasonStore()
+
     var body: some View {
         TabView {
             ScoresView()
                 .tabItem {
                     Label("Scores", systemImage: "sportscourt.fill")
+                }
+
+            TeamsView()
+                .tabItem {
+                    Label("Teams", systemImage: "list.bullet")
                 }
 
             NavigationStack {
@@ -15,5 +22,6 @@ struct ContentView: View {
                 Label("About", systemImage: "info.circle")
             }
         }
+        .environmentObject(seasonStore)
     }
 }

@@ -104,7 +104,7 @@ enum MaxPrepsScoresParser {
     private static func parseTeam(block: String, isWinner: Bool) -> TeamScore? {
         let nameHTML = block.firstMatch(of: #"<div class="name"\s*>(.*?)</div>"#) ?? ""
         let rank = nameHTML.firstMatch(of: #"<span class="rank"\s*>\(#(\d+)\)</span>"#).flatMap { Int($0) }
-        var name = nameHTML
+        let name = nameHTML
             .replacingOccurrences(of: #"<span class="rank"[^>]*>\([^)]*\)</span>"#, with: "", options: .regularExpression)
             .replacingOccurrences(of: "<[^>]+>", with: "", options: .regularExpression)
             .trimmingCharacters(in: .whitespacesAndNewlines)
