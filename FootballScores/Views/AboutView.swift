@@ -1,0 +1,21 @@
+import SwiftUI
+
+struct AboutView: View {
+    var body: some View {
+        List {
+            Section {
+                Text("Browse Kentucky high school varsity football scores by date. Pull to refresh on game nights.")
+            }
+            Section("Official sources") {
+                Link("KHSAA scoreboard", destination: URL(string: "https://khsaa.arbiterwebsites.com/sports/football/")!)
+                Link("MaxPreps Kentucky football", destination: URL(string: "https://www.maxpreps.com/ky/football/scores/")!)
+            }
+            Section("Data") {
+                Text("Scores are loaded from the public MaxPreps Kentucky football scoreboard. KHSAA’s official scoreboard is a separate service operated with ArbiterSports.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .navigationTitle("About")
+    }
+}

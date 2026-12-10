@@ -1,0 +1,426 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B10000000000000000000001 /* FootballScoresApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000001 /* FootballScoresApp.swift */; };
+		B10000000000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000002 /* ContentView.swift */; };
+		B10000000000000000000003 /* Game.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000003 /* Game.swift */; };
+		B10000000000000000000004 /* MaxPrepsScoresParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000004 /* MaxPrepsScoresParser.swift */; };
+		B10000000000000000000005 /* ScoresService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000005 /* ScoresService.swift */; };
+		B10000000000000000000006 /* ScoresViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000006 /* ScoresViewModel.swift */; };
+		B10000000000000000000007 /* GameRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000007 /* GameRowView.swift */; };
+		B10000000000000000000008 /* ScoresView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000008 /* ScoresView.swift */; };
+		B10000000000000000000009 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000009 /* AboutView.swift */; };
+		B1000000000000000000000A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000A /* Assets.xcassets */; };
+		B1000000000000000000000B /* MaxPrepsScoresParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000B /* MaxPrepsScoresParserTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C10000000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D10000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E10000000000000000000001;
+			remoteInfo = FootballScores;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		A10000000000000000000001 /* FootballScoresApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FootballScoresApp.swift; sourceTree = "<group>"; };
+		A10000000000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A10000000000000000000003 /* Game.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Game.swift; sourceTree = "<group>"; };
+		A10000000000000000000004 /* MaxPrepsScoresParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaxPrepsScoresParser.swift; sourceTree = "<group>"; };
+		A10000000000000000000005 /* ScoresService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoresService.swift; sourceTree = "<group>"; };
+		A10000000000000000000006 /* ScoresViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoresViewModel.swift; sourceTree = "<group>"; };
+		A10000000000000000000007 /* GameRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameRowView.swift; sourceTree = "<group>"; };
+		A10000000000000000000008 /* ScoresView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoresView.swift; sourceTree = "<group>"; };
+		A10000000000000000000009 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+		A1000000000000000000000A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A1000000000000000000000B /* MaxPrepsScoresParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaxPrepsScoresParserTests.swift; sourceTree = "<group>"; };
+		F10000000000000000000001 /* FootballScores.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FootballScores.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F10000000000000000000002 /* FootballScoresTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FootballScoresTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		G10000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		G10000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		H10000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				H10000000000000000000002 /* FootballScores */,
+				H10000000000000000000008 /* FootballScoresTests */,
+				H10000000000000000000009 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		H10000000000000000000002 /* FootballScores */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000001 /* FootballScoresApp.swift */,
+				A10000000000000000000002 /* ContentView.swift */,
+				H10000000000000000000003 /* Models */,
+				H10000000000000000000004 /* Services */,
+				H10000000000000000000005 /* ViewModels */,
+				H10000000000000000000006 /* Views */,
+				A1000000000000000000000A /* Assets.xcassets */,
+			);
+			path = FootballScores;
+			sourceTree = "<group>";
+		};
+		H10000000000000000000003 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000003 /* Game.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		H10000000000000000000004 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000004 /* MaxPrepsScoresParser.swift */,
+				A10000000000000000000005 /* ScoresService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		H10000000000000000000005 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000006 /* ScoresViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		H10000000000000000000006 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000007 /* GameRowView.swift */,
+				A10000000000000000000008 /* ScoresView.swift */,
+				A10000000000000000000009 /* AboutView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		H10000000000000000000008 /* FootballScoresTests */ = {
+			isa = PBXGroup;
+			children = (
+				A1000000000000000000000B /* MaxPrepsScoresParserTests.swift */,
+			);
+			path = FootballScoresTests;
+			sourceTree = "<group>";
+		};
+		H10000000000000000000009 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F10000000000000000000001 /* FootballScores.app */,
+				F10000000000000000000002 /* FootballScoresTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E10000000000000000000001 /* FootballScores */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = I10000000000000000000001 /* Build configuration list for PBXNativeTarget "FootballScores" */;
+			buildPhases = (
+				J10000000000000000000001 /* Sources */,
+				G10000000000000000000001 /* Frameworks */,
+				K10000000000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FootballScores;
+			productName = FootballScores;
+			productReference = F10000000000000000000001 /* FootballScores.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E10000000000000000000002 /* FootballScoresTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = I10000000000000000000002 /* Build configuration list for PBXNativeTarget "FootballScoresTests" */;
+			buildPhases = (
+				J10000000000000000000002 /* Sources */,
+				G10000000000000000000002 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				L10000000000000000000001 /* PBXTargetDependency */,
+			);
+			name = FootballScoresTests;
+			productName = FootballScoresTests;
+			productReference = F10000000000000000000002 /* FootballScoresTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D10000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					E10000000000000000000001 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					E10000000000000000000002 = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = E10000000000000000000001;
+					};
+				};
+			};
+			buildConfigurationList = I10000000000000000000003 /* Build configuration list for PBXProject "FootballScores" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = H10000000000000000000001;
+			productRefGroup = H10000000000000000000009 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E10000000000000000000001 /* FootballScores */,
+				E10000000000000000000002 /* FootballScoresTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		K10000000000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B1000000000000000000000A /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		J10000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000001 /* FootballScoresApp.swift in Sources */,
+				B10000000000000000000002 /* ContentView.swift in Sources */,
+				B10000000000000000000003 /* Game.swift in Sources */,
+				B10000000000000000000004 /* MaxPrepsScoresParser.swift in Sources */,
+				B10000000000000000000005 /* ScoresService.swift in Sources */,
+				B10000000000000000000006 /* ScoresViewModel.swift in Sources */,
+				B10000000000000000000007 /* GameRowView.swift in Sources */,
+				B10000000000000000000008 /* ScoresView.swift in Sources */,
+				B10000000000000000000009 /* AboutView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		J10000000000000000000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B1000000000000000000000B /* MaxPrepsScoresParserTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		L10000000000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E10000000000000000000001 /* FootballScores */;
+			targetProxy = C10000000000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		M10000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		M10000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		M10000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "KY Football";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.footballscores.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		M10000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "KY Football";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.footballscores.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		M10000000000000000000005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.footballscores.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FootballScores.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/FootballScores";
+			};
+			name = Debug;
+		};
+		M10000000000000000000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.footballscores.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FootballScores.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/FootballScores";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		I10000000000000000000001 /* Build configuration list for PBXNativeTarget "FootballScores" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				M10000000000000000000003 /* Debug */,
+				M10000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		I10000000000000000000002 /* Build configuration list for PBXNativeTarget "FootballScoresTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				M10000000000000000000005 /* Debug */,
+				M10000000000000000000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		I10000000000000000000003 /* Build configuration list for PBXProject "FootballScores" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				M10000000000000000000001 /* Debug */,
+				M10000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = D10000000000000000000001 /* Project object */;
+}
