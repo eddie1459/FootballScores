@@ -20,6 +20,8 @@
 		B1000000000000000000000B /* MaxPrepsScoresParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000B /* MaxPrepsScoresParserTests.swift */; };
 		B10000000000000000000015 /* FootballSeasonTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000015 /* FootballSeasonTests.swift */; };
 		B1000000000000000000001C /* MaxPrepsScheduleParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000001C /* MaxPrepsScheduleParserTests.swift */; };
+		B1000000000000000000001D /* MaxPrepsStateFinals.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000001D /* MaxPrepsStateFinals.swift */; };
+		B1000000000000000000001E /* MaxPrepsStateFinalsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000001E /* MaxPrepsStateFinalsTests.swift */; };
 		B1000000000000000000000C /* SchoolTeam.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000C /* SchoolTeam.swift */; };
 		B1000000000000000000000D /* MaxPrepsTeamsParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000D /* MaxPrepsTeamsParser.swift */; };
 		B1000000000000000000000E /* TeamsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000E /* TeamsService.swift */; };
@@ -61,6 +63,8 @@
 		A1000000000000000000000B /* MaxPrepsScoresParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaxPrepsScoresParserTests.swift; sourceTree = "<group>"; };
 		A10000000000000000000015 /* FootballSeasonTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FootballSeasonTests.swift; sourceTree = "<group>"; };
 		A1000000000000000000001C /* MaxPrepsScheduleParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaxPrepsScheduleParserTests.swift; sourceTree = "<group>"; };
+		A1000000000000000000001D /* MaxPrepsStateFinals.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaxPrepsStateFinals.swift; sourceTree = "<group>"; };
+		A1000000000000000000001E /* MaxPrepsStateFinalsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaxPrepsStateFinalsTests.swift; sourceTree = "<group>"; };
 		A1000000000000000000000C /* SchoolTeam.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchoolTeam.swift; sourceTree = "<group>"; };
 		A1000000000000000000000D /* MaxPrepsTeamsParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaxPrepsTeamsParser.swift; sourceTree = "<group>"; };
 		A1000000000000000000000E /* TeamsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamsService.swift; sourceTree = "<group>"; };
@@ -142,6 +146,7 @@
 				A1000000000000000000000E /* TeamsService.swift */,
 				A10000000000000000000017 /* MaxPrepsScheduleParser.swift */,
 				A1000000000000000000001B /* MaxPrepsRSCJSON.swift */,
+				A1000000000000000000001D /* MaxPrepsStateFinals.swift */,
 				A10000000000000000000018 /* TeamScheduleService.swift */,
 			);
 			path = Services;
@@ -177,6 +182,7 @@
 				A1000000000000000000000B /* MaxPrepsScoresParserTests.swift */,
 				A10000000000000000000015 /* FootballSeasonTests.swift */,
 				A1000000000000000000001C /* MaxPrepsScheduleParserTests.swift */,
+				A1000000000000000000001E /* MaxPrepsStateFinalsTests.swift */,
 			);
 			path = FootballScoresTests;
 			sourceTree = "<group>";
@@ -302,6 +308,7 @@
 				B10000000000000000000016 /* TeamScheduleGame.swift in Sources */,
 				B10000000000000000000017 /* MaxPrepsScheduleParser.swift in Sources */,
 				B1000000000000000000001B /* MaxPrepsRSCJSON.swift in Sources */,
+				B1000000000000000000001D /* MaxPrepsStateFinals.swift in Sources */,
 				B10000000000000000000018 /* TeamScheduleService.swift in Sources */,
 				B10000000000000000000019 /* TeamScheduleViewModel.swift in Sources */,
 				B1000000000000000000001A /* TeamScheduleView.swift in Sources */,
@@ -315,6 +322,7 @@
 				B1000000000000000000000B /* MaxPrepsScoresParserTests.swift in Sources */,
 				B10000000000000000000015 /* FootballSeasonTests.swift in Sources */,
 				B1000000000000000000001C /* MaxPrepsScheduleParserTests.swift in Sources */,
+				B1000000000000000000001E /* MaxPrepsStateFinalsTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -54,6 +54,17 @@ struct FootballGame: Identifiable, Hashable, Sendable {
     var hasScore: Bool {
         away.score != nil && home.score != nil
     }
+
+    func scoped(to seasonID: String) -> FootballGame {
+        FootballGame(
+            id: "\(seasonID)-\(id)",
+            away: away,
+            home: home,
+            status: status,
+            detail: detail,
+            gameURL: gameURL
+        )
+    }
 }
 
 struct ScoreboardDay: Sendable {

@@ -5,17 +5,7 @@ struct GameRowView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                statusBadge
-                Spacer()
-                if let url = game.gameURL {
-                    Link(destination: url) {
-                        Image(systemName: "arrow.up.right.square")
-                            .font(.caption)
-                    }
-                    .accessibilityLabel("Open game on MaxPreps")
-                }
-            }
+            statusBadge
 
             teamLine(team: game.away)
             teamLine(team: game.home)
