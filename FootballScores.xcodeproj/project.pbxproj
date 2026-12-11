@@ -37,6 +37,10 @@
 		B10000000000000000000018 /* TeamScheduleService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000018 /* TeamScheduleService.swift */; };
 		B10000000000000000000019 /* TeamScheduleViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000019 /* TeamScheduleViewModel.swift */; };
 		B1000000000000000000001A /* TeamScheduleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000001A /* TeamScheduleView.swift */; };
+		B1000000000000000000001F /* APIConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000001F /* APIConfiguration.swift */; };
+		B10000000000000000000020 /* FootballScoresAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000020 /* FootballScoresAPIClient.swift */; };
+		B10000000000000000000021 /* ReporterIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000021 /* ReporterIdentity.swift */; };
+		B10000000000000000000022 /* SubmitCrowdScoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000022 /* SubmitCrowdScoreView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -80,6 +84,10 @@
 		A10000000000000000000018 /* TeamScheduleService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamScheduleService.swift; sourceTree = "<group>"; };
 		A10000000000000000000019 /* TeamScheduleViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamScheduleViewModel.swift; sourceTree = "<group>"; };
 		A1000000000000000000001A /* TeamScheduleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamScheduleView.swift; sourceTree = "<group>"; };
+		A1000000000000000000001F /* APIConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIConfiguration.swift; sourceTree = "<group>"; };
+		A10000000000000000000020 /* FootballScoresAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FootballScoresAPIClient.swift; sourceTree = "<group>"; };
+		A10000000000000000000021 /* ReporterIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReporterIdentity.swift; sourceTree = "<group>"; };
+		A10000000000000000000022 /* SubmitCrowdScoreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubmitCrowdScoreView.swift; sourceTree = "<group>"; };
 		F10000000000000000000001 /* FootballScores.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FootballScores.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F10000000000000000000002 /* FootballScoresTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FootballScoresTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -148,6 +156,9 @@
 				A1000000000000000000001B /* MaxPrepsRSCJSON.swift */,
 				A1000000000000000000001D /* MaxPrepsStateFinals.swift */,
 				A10000000000000000000018 /* TeamScheduleService.swift */,
+				A1000000000000000000001F /* APIConfiguration.swift */,
+				A10000000000000000000020 /* FootballScoresAPIClient.swift */,
+				A10000000000000000000021 /* ReporterIdentity.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -172,6 +183,7 @@
 				A10000000000000000000014 /* SeasonPicker.swift */,
 				A10000000000000000000009 /* AboutView.swift */,
 				A1000000000000000000001A /* TeamScheduleView.swift */,
+				A10000000000000000000022 /* SubmitCrowdScoreView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -312,6 +324,10 @@
 				B10000000000000000000018 /* TeamScheduleService.swift in Sources */,
 				B10000000000000000000019 /* TeamScheduleViewModel.swift in Sources */,
 				B1000000000000000000001A /* TeamScheduleView.swift in Sources */,
+				B1000000000000000000001F /* APIConfiguration.swift in Sources */,
+				B10000000000000000000020 /* FootballScoresAPIClient.swift in Sources */,
+				B10000000000000000000021 /* ReporterIdentity.swift in Sources */,
+				B10000000000000000000022 /* SubmitCrowdScoreView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -444,6 +460,7 @@
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "KY Football";
+				INFOPLIST_KEY_NSAppTransportSecurity_NSAllowsLocalNetworking = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
@@ -471,6 +488,7 @@
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "KY Football";
+				INFOPLIST_KEY_NSAppTransportSecurity_NSAllowsLocalNetworking = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;

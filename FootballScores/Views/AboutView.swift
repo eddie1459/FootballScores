@@ -11,7 +11,7 @@ struct AboutView: View {
                 Link("MaxPreps Kentucky football", destination: URL(string: "https://www.maxpreps.com/ky/football/scores/")!)
             }
             Section("Data") {
-                Text("Scores are loaded from the public MaxPreps Kentucky football scoreboard. KHSAA’s official scoreboard is a separate service operated with ArbiterSports.")
+                Text("When the local scores API is running, Scores and Teams read from your Postgres backfill (see README). Otherwise the app falls back to the public MaxPreps Kentucky football site. KHSAA’s official scoreboard is a separate service operated with ArbiterSports.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }

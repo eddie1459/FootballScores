@@ -2,10 +2,22 @@ import SwiftUI
 
 struct GameRowView: View {
     let game: FootballGame
+    var showsCrowdHint = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            statusBadge
+            HStack(spacing: 8) {
+                statusBadge
+                if game.isCrowdSourced {
+                    crowdBadge
+                }
+                if showsCrowdHint, game.allowsCrowdEntry {
+                    Spacer(minLength: 0)
+                    Image(systemName: "square.and.pencil")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
 
             teamLine(team: game.away)
             teamLine(team: game.home)
@@ -20,6 +32,16 @@ struct GameRowView: View {
             .padding(.vertical, 4)
             .background(statusColor.opacity(0.15))
             .foregroundStyle(statusColor)
+            .clipShape(Capsule())
+    }
+
+    private var crowdBadge: some View {
+        Text("CROWD")
+            .font(.caption2.weight(.bold))
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .background(Color.green.opacity(0.15))
+            .foregroundStyle(.green)
             .clipShape(Capsule())
     }
 

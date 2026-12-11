@@ -3,3 +3,5 @@ xcuserdata/
 *.xcuserstate
 DerivedData/
 build/
+.venv/
+scripts/backfill*.log
