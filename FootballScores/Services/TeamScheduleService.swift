@@ -4,10 +4,12 @@ actor TeamScheduleService {
     static let shared = TeamScheduleService()
 
     private let session: URLSession
+    private let api: FootballScoresAPIClient
     private var cache: [String: [TeamScheduleGame]] = [:]
 
-    init(session: URLSession = .shared) {
+    init(session: URLSession = .shared, api: FootballScoresAPIClient = .shared) {
         self.session = session
+        self.api = api
     }
 
     private func cacheKey(team: SchoolTeam, season: FootballSeason) -> String {
@@ -17,6 +19,17 @@ actor TeamScheduleService {
     func fetchSchedule(team: SchoolTeam, season: FootballSeason, forceRefresh: Bool = false) async throws -> [TeamScheduleGame] {
         let key = cacheKey(team: team, season: season)
         if let cached = cache[key], !forceRefresh { return cached }
+
+        if APIConfiguration.isEnabled,
+           await api.seasonExistsInDatabase(season) {
+            do {
+                let games = try await api.fetchSchedule(team: team, season: season)
+                cache[key] = games
+                return games
+            } catch {
+                // Fall through to MaxPreps when the API is down.
+            }
+        }
 
         guard let url = team.seasonScheduleURL(for: season) else {
             throw ScoresServiceError.badURL

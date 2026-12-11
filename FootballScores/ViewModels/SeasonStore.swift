@@ -6,8 +6,12 @@ final class SeasonStore: ObservableObject {
 
     let seasons: [FootballSeason]
 
-    init(seasons: [FootballSeason] = FootballSeason.recent(count: 10)) {
-        self.seasons = seasons
-        self.selected = seasons[0]
+    init(seasons: [FootballSeason]? = nil) {
+        var list = seasons ?? FootballSeason.recent(count: 10)
+        if !list.contains(where: { $0.slug == FootballSeason.mayfieldDemo2728.slug }) {
+            list.insert(FootballSeason.mayfieldDemo2728, at: 0)
+        }
+        self.seasons = list
+        self.selected = list[0]
     }
 }

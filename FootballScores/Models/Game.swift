@@ -43,6 +43,21 @@ struct TeamScore: Identifiable, Hashable, Sendable {
     }
 }
 
+enum CrowdScoreState: String, Hashable, Sendable {
+    case none
+    case pending
+    case accepted
+    case conflict
+}
+
+struct CrowdScoreInfo: Hashable, Sendable {
+    let state: CrowdScoreState
+    let awayScore: Int?
+    let homeScore: Int?
+    let submissionCount: Int
+    let agreementCount: Int
+}
+
 struct FootballGame: Identifiable, Hashable, Sendable {
     let id: String
     let away: TeamScore
@@ -50,9 +65,47 @@ struct FootballGame: Identifiable, Hashable, Sendable {
     let status: ContestState
     let detail: String
     let gameURL: URL?
+    let isCrowdSourced: Bool
+    let crowd: CrowdScoreInfo?
+
+    init(
+        id: String,
+        away: TeamScore,
+        home: TeamScore,
+        status: ContestState,
+        detail: String,
+        gameURL: URL?,
+        isCrowdSourced: Bool = false,
+        crowd: CrowdScoreInfo? = nil
+    ) {
+        self.id = id
+        self.away = away
+        self.home = home
+        self.status = status
+        self.detail = detail
+        self.gameURL = gameURL
+        self.isCrowdSourced = isCrowdSourced
+        self.crowd = crowd
+    }
 
     var hasScore: Bool {
         away.score != nil && home.score != nil
+    }
+
+    var allowsCrowdEntry: Bool {
+        switch status {
+        case .pregame, .inProgress, .scoreNotReported, .unknown:
+            return true
+        case .boxscore:
+            return !hasScore
+        }
+    }
+
+    func contestId(strippingSeasonPrefix seasonID: String) -> String? {
+        let prefix = "\(seasonID)-"
+        guard id.hasPrefix(prefix) else { return nil }
+        let raw = String(id.dropFirst(prefix.count))
+        return raw.isEmpty ? nil : raw
     }
 
     func scoped(to seasonID: String) -> FootballGame {
@@ -62,7 +115,9 @@ struct FootballGame: Identifiable, Hashable, Sendable {
             home: home,
             status: status,
             detail: detail,
-            gameURL: gameURL
+            gameURL: gameURL,
+            isCrowdSourced: isCrowdSourced,
+            crowd: crowd
         )
     }
 }
